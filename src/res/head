@@ -1,0 +1,187 @@
+var Type = {};
+Type.toString = ["native", 1, "toString"];
+Type.toNumber = ["native", 1, "toNumber"];
+Type.toBoolean = ["native", 1, "toBoolean"];
+Type.typeOf = ["native", 1, "typeOf"];
+var List = {};
+List.get = ["native", 2, "getElement"];
+List.length = ["native", 1, "length"];
+List.push = ["native", 2, "push"];
+function List.insert(list, value, index = -1) {
+    if (index == -1) {
+        List.push(list, value);
+        return;
+    }
+    (["native", 3, "insert"])(list, value, index);
+    return;
+}
+List.set = ["native", 3, "set"];
+List.indexOf = ["native", 2, "indexOf"];
+List.includes = ["native", 2, "includes"];
+List.copy = ["native", 1, "copy"];
+List.remove = ["native", 2, "remove"];
+List.stringify = ["native", 1, "listFormat"];
+function List.sort(list, mode) {
+    function merge(a, b) {
+        var r = [];
+        var i = 0;
+        var j = 0;
+        while (i < List.length(a) && j < List.length(b)) {
+            if (mode) {
+                if (a[i] >= b[j]) {
+                    List.push(r, a[i]);
+                    i += 1;
+                }
+                 else {
+                    List.push(r, b[j]);
+                    j += 1;
+                }
+            }
+             else {
+                if (a[i] <= b[j]) {
+                    List.push(r, a[i]);
+                    i += 1;
+                }
+                 else {
+                    List.push(r, b[j]);
+                    j += 1;
+                }
+            }
+        }
+        while (i < List.length(a)) {
+            List.push(r, a[i]);
+            i += 1;
+        }
+        while (j < List.length(b)) {
+            List.push(r, b[j]);
+            j += 1;
+        }
+        return r;
+    }
+    function msort(l) {
+        if (List.length(l) <= 1) {
+            return l;
+        }
+        var mid = Math.floor(List.length(l) / 2);
+        var left = [];
+        var right = [];
+        var i = 0;
+        while (i < mid) {
+            List.push(left, l[i]);
+            i += 1;
+        }
+        while (i < List.length(l)) {
+            List.push(right, l[i]);
+            i += 1;
+        }
+        return merge(msort(left), msort(right));
+    }
+    return msort(list);
+}
+var Math = {};
+Math.PI = 3.141592653589793;
+Math.E = 2.718281828459045;
+Math.fact = function(n) {
+    if (n < 2) {
+        return 1;
+    }
+    return n * Math.fact(n - 1);
+};
+Math.calculate = ["native", 1, "calculate"];
+Math.sin = ["native", 1, "sin"];
+Math.cos = ["native", 1, "cos"];
+Math.tan = ["native", 1, "tan"];
+Math.asin = ["native", 1, "asin"];
+Math.acos = ["native", 1, "acos"];
+Math.atan = ["native", 1, "atan"];
+Math.random = ["native", 2, "random"];
+Math.round = ["native", 1, "round"];
+Math.floor = ["native", 1, "floor"];
+Math.ceil = ["native", 1, "ceil"];
+Math.sqrt = ["native", 1, "sqrt"];
+Math.log = ["native", 2, "log"];
+function Math.max(a, b) {
+    if (a > b) {
+        return a;
+    }
+    return b;
+}
+function Math.min(a, b) {
+    if (a > b) {
+        return b;
+    }
+    return a;
+}
+var String = {};
+String.split = ["native", 2, "split"];
+function String.slice(str, a, b = -1) {
+    if (b == -1) {
+        return (["native", 3, "slice"])(str, a, a);
+    }
+    return (["native", 3, "slice"])(str, a, b);
+}
+String.length = ["native", 1, "strLength"];
+String.includes = ["native", 2, "hasChar"];
+function String.format(str, ...args) {
+    var l = String.split(str, "");
+    var i = 0;
+    var j = 0;
+    while (true) {
+        if (i >= List.length(l)) {
+            break;
+        }
+        if (l[i] == "{
+            " && l[i + 1] == "
+        }
+        ") {
+            List.remove(l, i);
+            List.set(l, i, args[j]);
+            i += 1;
+            j += 1;
+        }
+        i += 1;
+    }
+    var p = "";
+    for (var i = 0;
+     i < List.length(l);
+     i += 1) {
+        p += l[i];
+    }
+    return p;
+}
+String.fromAscii = ["native", 1, "fromCharCode"];
+String.toAscii = ["native", 1, "toCharCode"];
+function print(...str) {
+    var s = "";
+    for (var i = 0;
+     i < List.length(str);
+     i += 1) {
+        s += str[i];
+    }
+    (["native", 1, "console_log"])(s);
+}
+var input = ["native", 1, "input"];
+function error(msg) {
+    return {
+        "type": "UserError","msg": msg
+    };
+}
+var load = ["native", 1, "loadCode"];
+var Pen = {
+};
+Pen.setSize = ["native", 1, "setPenSize"];
+Pen.down = ["native", 0, "penDown"];
+Pen.up = ["native", 0, "penUp"];
+Pen.goto = ["native", 2, "penGoto"];
+Pen.setColorHSVA = ["native", 4, "setHsva"];
+Pen.getMouseX = ["native", 0, "fingerX"];
+Pen.getMouseY = ["native", 0, "fingerY"];
+Pen.getPenX = ["native", 0, "penX"];
+Pen.getPenY = ["native", 0, "penY"];
+Pen.isPress = ["native", 0, "isPress"];
+Pen.clean = ["native", 0, "clean"];
+Pen.print = ["native", 3, "printText"];
+var Date = {
+};
+Date.getTime = ["native", 0, "getTime"];
+var equal = ["native", 2, "isEqual"];
