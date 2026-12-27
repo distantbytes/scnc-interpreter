@@ -1,9 +1,11 @@
+use colored::Colorize;
+
 pub mod compiler_io;
 
 fn main() {
     //println!("Hello, world!");
     let arguments = compiler_io::get_args();
-    dbg!(&arguments);
+    //dbg!(&arguments);
 
     parse_args(arguments);
 }
@@ -11,11 +13,11 @@ fn main() {
 fn parse_args(mut args: Vec<String>) {
     args.remove(0);
     if args.is_empty() {
-        dbg!("No arguments recieved.");
+        //dbg!("No arguments recieved.");
         no_args();
     }
     else {
-        eprintln!("Unrecognized arguments: {:?}", args);
+        eprintln!("{}{:?}", "unrecognized arguments: ".bright_red().bold(), args);
         std::process::exit(1);
     }
 }

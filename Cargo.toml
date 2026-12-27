@@ -5,3 +5,4 @@ edition = "2021"
 
 [dependencies]
 edit = "0.1"
+colored = "3"
