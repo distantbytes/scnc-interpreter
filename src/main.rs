@@ -26,4 +26,8 @@ fn no_args(){
     const EXAMPLE_CODE: &str = include_str!("res/example");
     let edited = compiler_io::get_editor_input(EXAMPLE_CODE);
     dbg!(&edited);
+    /*for stage in 0..=100 {
+        compiler_io::update_progress(stage as f32);
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }*/
 }
