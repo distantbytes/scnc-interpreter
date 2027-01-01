@@ -25,9 +25,11 @@ fn parse_args(mut args: Vec<String>) {
 fn no_args(){
     const EXAMPLE_CODE: &str = include_str!("res/example");
     let edited = compiler_io::get_editor_input(EXAMPLE_CODE);
-    dbg!(&edited);
+    //dbg!(&edited);
     /*for stage in 0..=100 {
         compiler_io::update_progress(stage as f32);
         std::thread::sleep(std::time::Duration::from_millis(20));
     }*/
+    static HEAD: &str = include_str!("res/head");
+    dbg!(HEAD);
 }
